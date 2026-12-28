@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>書褘的社工小工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- 標題與自我介紹 -->
+    <header>
+      <p class="label">AIFR 0108・Practice One</p>
+      <h1>Hello World,<br>這裡是書褘</h1>
+    </header>
+
+    <!-- 打氣話：句子放在 data.js，按鈕的動作寫在 app.js -->
+    <section class="cheer" aria-labelledby="cheer-title">
+      <h2 id="cheer-title">給社工的一句話</h2>
+      <p id="cheer-text" aria-live="polite"></p>
+      <button id="cheer-button" type="button">換一句</button>
+    </section>
+
+    <!-- 五個練習的清單 -->
+    <section aria-labelledby="list-title">
+      <h2 id="list-title">五個練習</h2>
+      <ol>
+        <li><span class="name">第一個網頁</span><span class="status now">就是這一頁</span></li>
+        <li><span class="name">社福資源查詢</span><span class="status">準備中</span></li>
+        <li><span class="name">訪視紀錄小幫手</span><span class="status">準備中</span></li>
+        <li><span class="name">迷你家系圖</span><span class="status">準備中</span></li>
+        <li><span class="name">試用系統與改進工具</span><span class="status">準備中</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

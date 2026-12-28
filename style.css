@@ -1,0 +1,74 @@
+/* 整頁共用的顏色，想換色改這裡就好 */
+:root {
+  --ink: #20302c;
+  --muted: #52635e;
+  --paper: #f5f8f6;
+  --green: #1f5c4d;
+  --yellow: #f6d77a;
+  --line: #c9d5d0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 56px 20px 72px;
+}
+
+/* 標題 */
+.label { margin: 0 0 8px; color: var(--muted); }
+h1 { margin: 0 0 40px; font-size: clamp(2rem, 9vw, 3.25rem); line-height: 1.25; }
+h2 { margin: 0 0 12px; font-size: 1.125rem; }
+
+/* 打氣話 */
+.cheer {
+  margin-bottom: 48px;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--green);
+  color: #fff;
+}
+#cheer-text {
+  min-height: 3.2em; /* 預留兩行高度，換句子時版面不會跳動 */
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+button {
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--yellow);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: #ffe79a; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* 練習清單 */
+ol { margin: 0; padding: 0; list-style: none; counter-reset: practice; }
+li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  counter-increment: practice;
+}
+li::before { content: counter(practice); color: var(--green); font-weight: 700; }
+.name { flex: 1; }
+.status { color: var(--muted); font-size: 0.9375rem; white-space: nowrap; }
+.status.now { color: var(--green); font-weight: 600; }
