@@ -1,11 +1,11 @@
 /* 整頁共用的顏色，想換色改這裡就好 */
 :root {
-  --ink: #20302c;
-  --muted: #52635e;
-  --paper: #f5f8f6;
-  --green: #1f5c4d;
-  --yellow: #f6d77a;
-  --line: #c9d5d0;
+  --ink: #38241d;
+  --muted: #6e5a52;
+  --paper: #fbf6f2;
+  --main: #8a3b2a;
+  --button: #f8dcae;
+  --line: #e2d3ca;
 }
 
 * { box-sizing: border-box; }
@@ -34,7 +34,7 @@ h2 { margin: 0 0 12px; font-size: 1.125rem; }
   margin-bottom: 48px;
   padding: 24px;
   border-radius: 12px;
-  background: var(--green);
+  background: var(--main);
   color: #fff;
 }
 #cheer-text {
@@ -49,13 +49,13 @@ button {
   padding: 8px 20px;
   border: 0;
   border-radius: 8px;
-  background: var(--yellow);
+  background: var(--button);
   color: var(--ink);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
-button:hover { background: #ffe79a; }
+button:hover { background: #fff0d6; }
 button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 /* 練習清單 */
@@ -68,7 +68,7 @@ li {
   border-top: 1px solid var(--line);
   counter-increment: practice;
 }
-li::before { content: counter(practice); color: var(--green); font-weight: 700; }
+li::before { content: counter(practice); color: var(--main); font-weight: 700; }
 .name { flex: 1; }
 .status { color: var(--muted); font-size: 0.9375rem; white-space: nowrap; }
-.status.now { color: var(--green); font-weight: 600; }
+.status.now { color: var(--main); font-weight: 600; }
