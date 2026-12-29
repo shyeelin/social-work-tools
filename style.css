@@ -72,3 +72,6 @@ li::before { content: counter(practice); color: var(--main); font-weight: 700; }
 .name { flex: 1; }
 .status { color: var(--muted); font-size: 0.9375rem; white-space: nowrap; }
 .status.now { color: var(--main); font-weight: 600; }
+/* 「可以使用」的連結：上下留白讓手指比較好點 */
+a.status { margin: -14px 0; padding: 14px 0; }
+a.status:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
