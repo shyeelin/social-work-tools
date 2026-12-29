@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 練習作品：請搜尋引擎不要收錄這一頁 -->
+  <meta name="robots" content="noindex">
+  <!-- 離開這一頁時，不告訴下一個網站是從哪裡來的 -->
+  <meta name="referrer" content="no-referrer">
+  <!-- 分頁標題刻意寫得中性，旁人看到分頁時比較不顯眼 -->
+  <title>資源查詢</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 固定在最上方：不用搜尋就看得到 -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div id="hotlines" class="hotlines"></div>
+      <button id="leave" class="leave" type="button">快速離開</button>
+    </div>
+  </div>
+
+  <main>
+    <p class="notice">這是學生練習作品，資料可能有誤或過時。有危險請直接撥 110，想找人談請撥 113。</p>
+
+    <h1>台南家暴求助資源</h1>
+    <p class="lead">不確定算不算家暴，也可以打 113 問問看。</p>
+
+    <!-- 三個下拉選單，選項由 app.js 依 data.js 的清單填入 -->
+    <section class="filters">
+      <div>
+        <label for="who">1. 你是為了誰來找資源？</label>
+        <select id="who" autocomplete="off"></select>
+      </div>
+      <div>
+        <label for="need">2. 現在最需要什麼協助？</label>
+        <select id="need" autocomplete="off"></select>
+      </div>
+      <div>
+        <label for="district">3. 住在台南市哪一區？</label>
+        <select id="district" autocomplete="off"></select>
+      </div>
+      <div>
+        <label for="keyword">也可以直接輸入關鍵字</label>
+        <input id="keyword" type="search" maxlength="50" autocomplete="off" placeholder="例如：律師、諮商">
+      </div>
+    </section>
+
+    <section aria-labelledby="count">
+      <div class="result-head">
+        <h2 id="count" aria-live="polite"></h2>
+        <button id="reset" class="plain" type="button">全部重選</button>
+      </div>
+      <p id="area-hint" class="hint"></p>
+      <div id="results"></div>
+    </section>
+
+    <!-- 補助：內容在 data.js 的 subsidies，會跟著上面的選單變動 -->
+    <section id="subsidy-section" aria-labelledby="subsidy-title">
+      <h2 id="subsidy-title">可能可以申請的補助</h2>
+      <p>能不能補助、補助多少，要經過評估。想問清楚，請聯絡負責協助你的社工；還沒有社工的話，請打 <a href="tel:113">113</a>。</p>
+      <div id="subsidies"></div>
+      <p id="subsidy-eligible"></p>
+      <p id="subsidy-source" class="foot"></p>
+    </section>
+
+    <section class="safety">
+      <h2>擔心被對方看到？</h2>
+      <p>「快速離開」會馬上換成天氣網站，但<strong>不會清掉瀏覽紀錄</strong>。可以自己刪除瀏覽紀錄，或改用對方碰不到的手機、電腦。</p>
+      <p>這一頁不會記下或傳送你選的項目和輸入的文字。</p>
+      <!-- 110、113 的來源和查證日期由 app.js 填入 -->
+      <p id="hotline-source" class="foot"></p>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

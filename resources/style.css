@@ -1,0 +1,71 @@
+/* 顏色和首頁一致，想換色改這裡就好 */
+:root {
+  --ink: #38241d;
+  --muted: #6e5a52;
+  --paper: #fbf6f2;
+  --main: #8a3b2a;
+  --line: #e2d3ca;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+main { max-width: 680px; margin: 0 auto; padding: 20px 20px 72px; }
+section { margin-top: 32px; }
+h1 { margin: 24px 0 4px; font-size: clamp(1.75rem, 7vw, 2.5rem); line-height: 1.25; }
+h2 { margin: 0 0 12px; font-size: 1.125rem; }
+h3 { margin: 0 0 4px; font-size: 1.25rem; line-height: 1.4; }
+p { margin: 0 0 12px; }
+a { color: var(--main); }
+.lead { font-size: 1.125rem; }
+
+button, input, select { font: inherit; color: inherit; }
+button { min-height: 44px; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* 最上方固定列 */
+.topbar { position: sticky; top: 0; z-index: 1; background: var(--main); color: #fff; }
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  max-width: 680px; margin: 0 auto; padding: 8px 20px;
+}
+.topbar :focus-visible { outline-color: #fff; }
+.hotlines { display: flex; gap: 20px; }
+.hotline { color: #fff; font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+.hotline span { display: block; font-size: 0.8125rem; font-weight: 400; }
+.leave { flex: none; padding: 8px 14px; border: 1px solid #fff; border-radius: 4px; background: none; color: #fff; font-weight: 700; }
+
+.notice { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+
+/* 下拉選單和關鍵字 */
+.filters { display: grid; gap: 20px; }
+.filters label { display: block; margin-bottom: 6px; font-weight: 700; }
+select, input { width: 100%; min-height: 48px; padding: 8px 12px; border: 1px solid var(--muted); border-radius: 4px; background: transparent; }
+
+/* 結果：不用方框和底色，只用細線和留白分開每一筆 */
+.result-head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.result-head h2 { margin: 0; }
+.plain { padding: 8px 0; border: 0; background: none; color: var(--main); text-decoration: underline; }
+.hint { margin: 0 0 12px; }
+.item, .empty { padding: 24px 0; border-top: 1px solid var(--line); }
+.call { display: inline-block; padding: 8px 0; font-size: 1.25rem; font-weight: 700; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 12px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+.foot, .todo { margin: 0; color: var(--muted); font-size: 0.875rem; }
+
+/* 補助：點標題展開 */
+details.item { padding: 12px 0; }
+summary { padding: 8px 0; font-size: 1.125rem; font-weight: 700; cursor: pointer; }
+#subsidies { margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+
+.safety { padding-top: 24px; border-top: 1px solid var(--line); }
