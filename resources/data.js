@@ -53,7 +53,7 @@ const resources = [
     who: ["self", "friend", "child"],
     needs: ["talk", "order", "law", "medical", "shelter", "mind", "living"],
     source: MOHW,
-    checkedOn: "",
+    checkedOn: "2027-01-02",
     todo: "請對照來源「113保護專線」那一段：服務內容、24 小時、不分縣市、可以傳簡訊。",
   },
   {
