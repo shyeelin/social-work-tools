@@ -43,18 +43,18 @@ const hotlines = [
 
 const resources = [
   {
-    name: "台南市家庭暴力暨性侵害防治中心",
-    summary: "台南市處理家暴的主要單位，社工可以協助安排安全住處、法律、醫療、生活補助和心理諮商。",
-    // 書褘決定：中心電話 06-2988995 的服務時段兩頁寫法不同，所以統一請民眾打 113
+    // 書褘決定：113 是全國的保護專線，不和台南市家防中心寫在同一筆
+    name: "保護專線",
+    summary: "有社工接聽，可以諮詢、通報，也可以幫你轉介其他服務。不方便講話時，可以傳簡訊到 113。",
     phone: "113",
     hours: "24 小時",
-    eligible: "住在台南市的家暴被害人",
-    area: "台南市全區",
+    eligible: "遭受家庭暴力的人，或發現有人受到不當對待的人",
+    area: "全國，不分縣市",
     who: ["self", "friend", "child"],
     needs: ["talk", "order", "law", "medical", "shelter", "mind", "living"],
-    source: "https://dvsa.tainan.gov.tw/cp.aspx?n=21831",
-    checkedOn: "2026-12-29",
-    todo: "改放 113，請對照來源第四點「24小時諮詢通報專線」。",
+    source: MOHW,
+    checkedOn: "",
+    todo: "請對照來源「113保護專線」那一段：服務內容、24 小時、不分縣市、可以傳簡訊。",
   },
   {
     name: "家防中心 一區服務站",

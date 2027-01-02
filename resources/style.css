@@ -50,6 +50,7 @@ button { min-height: 44px; cursor: pointer; }
 .filters { display: grid; gap: 20px; }
 .filters label { display: block; margin-bottom: 6px; font-weight: 700; }
 select, input { width: 100%; min-height: 48px; padding: 8px 12px; border: 1px solid var(--muted); border-radius: 4px; background: transparent; }
+.show-all { justify-self: start; min-height: 48px; padding: 8px 20px; border: 1px solid var(--main); border-radius: 4px; background: none; color: var(--main); font-weight: 700; }
 
 /* 結果：不用方框和底色，只用細線和留白分開每一筆 */
 .result-head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }

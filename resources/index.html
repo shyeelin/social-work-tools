@@ -29,21 +29,22 @@
     <!-- 三個下拉選單，選項由 app.js 依 data.js 的清單填入 -->
     <section class="filters">
       <div>
-        <label for="who">1. 你是為了誰來找資源？</label>
+        <label for="who">你是為了誰來找資源？</label>
         <select id="who" autocomplete="off"></select>
       </div>
       <div>
-        <label for="need">2. 現在最需要什麼協助？</label>
+        <label for="need">現在最需要什麼協助？</label>
         <select id="need" autocomplete="off"></select>
       </div>
       <div>
-        <label for="district">3. 住在台南市哪一區？</label>
+        <label for="district">住在台南市哪一區？</label>
         <select id="district" autocomplete="off"></select>
       </div>
       <div>
         <label for="keyword">也可以直接輸入關鍵字</label>
         <input id="keyword" type="search" maxlength="50" autocomplete="off" placeholder="例如：律師、諮商">
       </div>
+      <button id="show-all" class="show-all" type="button">列出所有資源</button>
     </section>
 
     <section aria-labelledby="count">

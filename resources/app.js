@@ -1,6 +1,12 @@
 // 現在選了什麼（只放在這一頁的記憶裡，不會儲存或傳送）
 const state = { who: "", need: "", district: "", keyword: "" };
 
+// 有沒有按「列出所有資源」
+let showAll = false;
+
+// 區域選單的「不確定」
+const UNSURE = "unsure";
+
 const $ = (id) => document.getElementById(id);
 
 // 建立一個元素；文字一律用 textContent，避免把內容當成網頁程式執行
@@ -22,13 +28,32 @@ function normalize(text) {
   return text.toLowerCase().replaceAll("臺", "台").trim();
 }
 
-// 把選項放進下拉選單；第一個是「還沒選」
-function fillSelect(id, emptyLabel, options) {
+// 有沒有選了某一區？還沒選、選「不確定」都不算
+function pickedDistrict() {
+  return state.district !== "" && state.district !== UNSURE;
+}
+
+// 三個選單都選好、輸入了關鍵字，或按了「列出所有資源」，才開始列出
+function ready() {
+  return showAll || Boolean(state.who && state.need && state.district) || normalize(state.keyword) !== "";
+}
+
+// 清掉所有選擇
+function clearChoices() {
+  for (const id of ["who", "need", "district", "keyword"]) {
+    state[id] = "";
+    $(id).value = "";
+  }
+}
+
+// 把選項放進下拉選單；第一個是「請選擇」，代表還沒選
+function fillSelect(id, options) {
   const select = $(id);
-  select.append(new Option(emptyLabel, ""));
+  select.append(new Option("請選擇", ""));
   for (const option of options) select.append(new Option(option.label, option.id));
   select.addEventListener("change", () => {
     state[id] = select.value;
+    showAll = false;
     draw();
   });
 }
@@ -53,12 +78,12 @@ function matches(item) {
   return normalize(state.keyword).split(/\s+/).every((word) => text.includes(word));
 }
 
-// 選了區域：只留服務那一區的。還沒選：各區服務站先收起來，除非正在用關鍵字找
+// 選了區域：只留服務那一區的。不確定：各區服務站先收起來，除非按了「列出所有資源」或正在用關鍵字找
 function areaFits(item) {
   const areas = limitedTo(item);
   if (areas.length === 0) return true;
-  if (state.district) return areas.includes(state.district);
-  return normalize(state.keyword) !== "";
+  if (pickedDistrict()) return areas.includes(state.district);
+  return showAll || normalize(state.keyword) !== "";
 }
 
 // 把「標題、內容」排成一列一列；沒有內容的就不顯示
@@ -112,32 +137,44 @@ function drawCard(item) {
 }
 
 function draw() {
+  $("reset").hidden = !(state.who || state.need || state.district || state.keyword || showAll);
+
+  // 還沒選完：只顯示提示，不列資源和補助
+  if (!ready()) {
+    $("count").textContent = "請先於上方列表選擇選項";
+    $("area-hint").hidden = true;
+    $("subsidy-section").hidden = true;
+    $("results").replaceChildren();
+    return;
+  }
+
   const candidates = resources.filter(matches);
   const found = candidates.filter(areaFits);
-  const waiting = state.district ? 0 : candidates.length - found.length;
+  const waiting = pickedDistrict() ? 0 : candidates.length - found.length;
 
   $("count").textContent = `找到 ${found.length} 筆資源`;
   $("area-hint").textContent = waiting > 0 ? "選了區域，會再列出你那一區的服務站。" : "";
   $("area-hint").hidden = waiting === 0;
   drawSubsidies();
-  $("reset").hidden = !(state.who || state.need || state.district || state.keyword);
 
   if (found.length > 0) {
     $("results").replaceChildren(...found.map(drawCard));
   } else {
     const empty = make("div", "empty");
     empty.append(
-      make("p", "", "沒有完全符合的資源。可以少選一個條件，或換個關鍵字。"),
+      make("p", "", "沒有完全符合的資源。可以換個選項或關鍵字。"),
       phoneLink("113", "call", "也可以直接打 113 問社工"),
     );
     $("results").replaceChildren(empty);
   }
 }
 
-fillSelect("who", "請選擇", whoOptions);
-fillSelect("need", "請選擇", needOptions);
-fillSelect("district", "還沒選或不確定",
-  districts.map((name) => ({ id: name, label: districtLabel(name) })));
+fillSelect("who", whoOptions);
+fillSelect("need", needOptions);
+fillSelect("district", [
+  { id: UNSURE, label: "不確定" },
+  ...districts.map((name) => ({ id: name, label: districtLabel(name) })),
+]);
 
 // 最上方的固定電話
 for (const line of hotlines) {
@@ -161,14 +198,20 @@ for (const line of hotlines) {
 
 $("keyword").addEventListener("input", (event) => {
   state.keyword = event.target.value;
+  showAll = false;
   draw();
 });
 
 $("reset").addEventListener("click", () => {
-  for (const id of ["who", "need", "district", "keyword"]) {
-    state[id] = "";
-    $(id).value = "";
-  }
+  clearChoices();
+  showAll = false;
+  draw();
+});
+
+// 列出所有資源：先清掉選擇，免得選單和結果對不起來
+$("show-all").addEventListener("click", () => {
+  clearChoices();
+  showAll = true;
   draw();
 });
 
